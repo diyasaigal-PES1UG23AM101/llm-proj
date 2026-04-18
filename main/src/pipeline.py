@@ -16,8 +16,14 @@ from src.prompts import EN_PROMPT, TULU_PROMPT
 from src.utils import clean_text
 
 def format_passages_for_prompt(passages: List[str]) -> str:
-    """Formats a list of passages into a single string for the prompt."""
-    return "\n\n---\n\n".join([f"Passage {i+1}:\n{p}" for i, p in enumerate(passages)])
+    MAX_CHARS = 500  # limit each passage
+
+    formatted = []
+    for i, p in enumerate(passages):
+        short_p = p[:MAX_CHARS]
+        formatted.append(f"Passage {i+1}:\n{short_p}")
+
+    return "\n\n---\n\n".join(formatted)
 
 def classify_query(query: str) -> str:
     """Classifies the query as 'factual' or 'conversational'."""
@@ -52,15 +58,16 @@ def classify_query(query: str) -> str:
 def run_rag_pipeline(
     query: str,
     language: str = "en",
-    retriever_top_k: int = 20,
-    reranker_top_k: int = 5
+    retriever_top_k: int = 10,
+    reranker_top_k: int = 3
 ) -> Dict:
     """
     Executes the full RAG pipeline, now with query classification.
     """
     cleaned_query = clean_text(query)
 
-    query_type = classify_query(cleaned_query)
+    query_type = "factual"
+    # query_type = classify_query(cleaned_query)
     
     if query_type == "conversational":
         print("--- Query classified as conversational. Bypassing RAG. ---")

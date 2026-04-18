@@ -21,7 +21,7 @@ if not os.path.exists(DATASET_PATH):
     exit()
 
 # Load model
-model = SentenceTransformer("sentence-transformers/LaBSE")
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
 print("Model loaded.")
 
 # Load dataset

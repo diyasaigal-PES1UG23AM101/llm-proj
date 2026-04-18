@@ -1,8 +1,9 @@
 # src/prompts.py
 
 EN_PROMPT = """You are an expert assistant using retrieved passages to answer the user's question.
-Use the passages exactly (don't hallucinate facts). If the passage doesn't contain the exact answer, say 'I don't know' or cite the passage.
-Return a concise answer (3–5 sentences), then include a 'SOURCES' section listing the passages used.
+
+Use ONLY the provided passages. Do NOT hallucinate facts.
+If the answer is not present, say "I don't know".
 
 Question:
 {question}
@@ -10,8 +11,22 @@ Question:
 Passages (most relevant first):
 {passages}
 
-Answer:
+Instructions:
+- Identify relevant information from the passages
+- Think step by step
+- Combine information logically
+- Keep reasoning concise
+
+Answer format:
+Step-by-step reasoning:
+- ...
+
+Final Answer (3–5 sentences):
+
+SOURCES:
+- List the passages used
 """
+
 
 TULU_PROMPT = """You are a helpful assistant that must answer in Tulu. Use the passages below to answer the user's question.
 Do not invent facts. If the passages don't contain the answer, say "ನನಗೆ ಗೊತ್ತಿಲ್ಲ" (I don't know) and cite the passages.

@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX_PATH = os.path.join(ROOT, "data/processed/faiss_index.bin")
 DATA_PATH = os.path.join(ROOT, "data/processed/all_passages.jsonl")
 
-EMBED_MODEL = "sentence-transformers/LaBSE"
+EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 @st.cache_resource
 def load_retriever_components():
